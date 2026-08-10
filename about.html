@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>How It Works</h1>
+
+<h3>1. Detection</h3>
+<p>Each webcam frame is passed through MediaPipe's Face Mesh model, which returns
+468 3D landmark points per detected face — entirely on-device, with no cloud calls.</p>
+
+<h3>2. Head Pose Estimation</h3>
+<p>Six key landmarks (nose tip, chin, eye corners, mouth corners) are fed into
+OpenCV's <code>solvePnP</code> algorithm alongside a generic 3D face model to estimate
+the head's yaw angle relative to the camera.</p>
+
+<h3>3. Classification</h3>
+<p>If a face's yaw angle is within the configured threshold (default ±30°), it is
+labeled "Focused." Beyond that, it's labeled "Distracted." This is a proxy for
+attention, not a certainty — a student could be turned away from the camera due to
+group work, not disengagement.</p>
+
+<h3>4. Aggregation &amp; Storage</h3>
+<p>Only the counts (total faces, focused faces, engagement %) are written to the
+database every few seconds. No image, video, or face embedding is ever saved to disk.</p>
+
+<h3>Why No Identity?</h3>
+<p>Face-recognition attendance systems raise real privacy and consent concerns.
+This project deliberately avoids identifying individuals — the goal is to give
+teachers a <em>classroom-level</em> signal, not a surveillance tool for individual students.</p>
+
+<h3>Limitations (good to mention in your viva)</h3>
+<ul>
+    <li>Head orientation is a proxy for attention, not a direct measure of it.</li>
+    <li>Poor lighting or extreme camera angles reduce detection accuracy.</li>
+    <li>Occluded faces (masks, hands, hair) may not be detected at all.</li>
+    <li>This estimates group-level trends, not individual performance.</li>
+</ul>
+{% endblock %}

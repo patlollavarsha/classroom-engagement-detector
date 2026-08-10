@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Classroom Engagement Detector{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">📊 Engagement Detector</div>
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('monitor') }}">Live Monitor</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('settings') }}">Settings</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </div>
+</nav>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>Privacy-first: no faces are ever identified or stored — only anonymous, aggregate counts.</p>
+</footer>
+</body>
+</html>

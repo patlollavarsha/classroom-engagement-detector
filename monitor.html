@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Live Monitor{% endblock %}
+{% block content %}
+<h1>Live Monitor</h1>
+
+<div class="monitor-layout">
+    <div class="video-panel">
+        <img id="video-stream" src="{{ url_for('video_feed') }}" alt="Live camera feed">
+    </div>
+
+    <div class="control-panel">
+        <div class="session-controls">
+            <input type="text" id="class-name" placeholder="Class name (e.g. CS101 - Period 3)">
+            <button id="start-btn" class="btn-primary">Start Session</button>
+            <button id="stop-btn" class="btn-danger" disabled>Stop Session</button>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-box">
+                <span class="stat-value" id="stat-faces">0</span>
+                <span class="stat-label">Faces Detected</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value" id="stat-engaged">0</span>
+                <span class="stat-label">Focused</span>
+            </div>
+            <div class="stat-box highlight">
+                <span class="stat-value" id="stat-pct">0%</span>
+                <span class="stat-label">Engagement Score</span>
+            </div>
+        </div>
+
+        <div id="session-status" class="status-badge idle">No active session</div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/monitor.js') }}"></script>
+{% endblock %}

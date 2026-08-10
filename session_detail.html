@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Session Detail{% endblock %}
+{% block content %}
+<h1>{{ session.class_name }}</h1>
+<p class="muted">{{ session.start_time }} — {{ session.end_time or "In progress" }}</p>
+<p><strong>Average Engagement:</strong>
+    {% if session.avg_engagement is not none %}{{ "%.1f"|format(session.avg_engagement) }}%{% else %}—{% endif %}
+</p>
+
+<canvas id="engagementChart" height="100"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const logs = {{ logs | tojson }};
+const labels = logs.map(l => new Date(l.timestamp * 1000).toLocaleTimeString());
+const values = logs.map(l => l.engagement_pct);
+
+new Chart(document.getElementById('engagementChart'), {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Engagement %',
+            data: values,
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59,130,246,0.1)',
+            tension: 0.3,
+            fill: true,
+        }]
+    },
+    options: {
+        scales: { y: { min: 0, max: 100 } }
+    }
+});
+</script>
+
+<a href="{{ url_for('history') }}" class="btn-secondary">← Back to History</a>
+{% endblock %}

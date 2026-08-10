@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+
+<form method="POST" class="settings-form">
+    <label for="yaw_threshold">
+        Head-turn sensitivity (degrees)
+        <span class="hint">Lower = stricter (must face board more directly to count as "Focused"). Default: 30°</span>
+    </label>
+    <input type="number" id="yaw_threshold" name="yaw_threshold" value="{{ yaw_threshold }}" min="5" max="60" step="1">
+    <button type="submit" class="btn-primary">Save Settings</button>
+</form>
+{% endblock %}

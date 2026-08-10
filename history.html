@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Session History{% endblock %}
+{% block content %}
+<h1>Session History</h1>
+
+{% if sessions %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Class</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Avg Engagement</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sessions %}
+        <tr>
+            <td>{{ s.class_name }}</td>
+            <td>{{ s.start_time }}</td>
+            <td>{{ s.end_time or "In progress" }}</td>
+            <td>
+                {% if s.avg_engagement is not none %}
+                    <span class="badge {% if s.avg_engagement >= 70 %}good{% elif s.avg_engagement >= 40 %}medium{% else %}low{% endif %}">
+                        {{ "%.1f"|format(s.avg_engagement) }}%
+                    </span>
+                {% else %}—{% endif %}
+            </td>
+            <td><a href="{{ url_for('session_detail', session_id=s.id) }}">View →</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No sessions recorded yet. Head to <a href="{{ url_for('monitor') }}">Live Monitor</a> to start one.</p>
+{% endif %}
+{% endblock %}

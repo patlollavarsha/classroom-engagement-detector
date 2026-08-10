@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Home - Engagement Detector{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Classroom Engagement Detector</h1>
+    <p class="subtitle">
+        A privacy-first computer vision tool that estimates how engaged a class is —
+        without ever identifying a single student.
+    </p>
+    <a href="{{ url_for('monitor') }}" class="btn-primary">Start Monitoring →</a>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h3>👀 Anonymous by Design</h3>
+        <p>No face recognition, no names, no stored identities. Only aggregate counts
+           like "72% of visible faces were facing forward" are ever recorded.</p>
+    </div>
+    <div class="card">
+        <h3>📈 Live Engagement Score</h3>
+        <p>Uses MediaPipe face-mesh landmarks and head-pose estimation to classify
+           each detected face as "Focused" or "Distracted" in real time.</p>
+    </div>
+    <div class="card">
+        <h3>🗂️ Session History</h3>
+        <p>Every class session is logged with a timeline graph, so teachers can spot
+           when engagement dropped and adjust their teaching in future sessions.</p>
+    </div>
+</section>
+{% endblock %}
